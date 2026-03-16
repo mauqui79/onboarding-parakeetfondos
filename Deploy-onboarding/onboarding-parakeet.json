@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "onboarding-parakeet",
+  "private_key_id": "f82d464a142f4b7544c450ea9ddde30760a47ed3",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDojvPRg5e4nRZA\nIBAtg5eSyerL4XYkDpfHstEwJ8AkdFDkW0k/0VbnVn2lZLSzPn0VLBwyEwxLc6F3\nPsER9s+29EhtRgN+0MXeYCl+z/bEHrNDsCFt9lHKPJieAwJQqrYUCDDVqEkvLNOC\ncnpna7Gv/k82uqogOupy3MpOxao//NSaXhTl4hHj9NLTzU53SITwDyBsZBolKOBQ\n5vza4y7nbOsqwszVkU7klOJ77NHPEgHXTpCqgsacE21LPEHZ5Pi78VHKuJGVyRTz\ng9bQWemeBM6qSMRblc5lGLAEQQD+5Uxf8mxXhN9KEad/WGuBIx948rs+mkTlM/vY\n28qfZn7HAgMBAAECggEADllG1E+11fj+dtwDlrgenm30g+1xtQcGRZbUFVzxtZrm\nCtDr4HlYG7nyBd+eAcxo1BxlBcOEtK5G8VNfGKHaOxDJ3AQmRXYE+PpR7rZO8XBu\nrk4SiFuN74tBl2F0JeoChfkWmkT7dWLjDsXL2Gm3cumfLy9Ho+lx4b7OgYG5eW0c\nxH8Qy+KGfOPDlR6wWHzZmTuRf/Hu0iN1vWx1wMLAF1BP/vPl46cNT/bni6O8Uvp2\nA+OQ9uaPGlv5Ua8qCPNyAxmXx4E5oEnR7xUw4t74A53L3zVsK3fTOwKoinLfX5Mq\nFS4Y++7U95GlNYG2P6MJcBZl+1jfmz0AEjYDGxbQ0QKBgQD/tn8PzOI5WBYfOFHC\nzs531ZEZU7xtr5KfAuiZLCdFSOf3bBt7APyluncX2ltvYccAc3XDPqBmcaQaWnMg\naaitFGU7DrilGZLsjE91CkiZZLmMypi5O4aaZgOLAvgxPx4PTncw+qBZ9LKS6PEi\n0ue42CMiXz0+vYqlmYmBLWIXuwKBgQDo0czoS3ZdIQmYh91a77AjQbihtGH1fTeN\nGBD6iT9+HWrjBtvjuZOPub19fDW9RPppjPlkGET2LW5OWm6XAqQWkPU6mX7aFIUH\nJXFqJuppDg15Uf58Xkfb99JXz49ZnB0IUm0KQfwkSr9JnnLl1OvxNKmh0/bOiVKr\n3fIMZUJGZQKBgHh053Xx9b89l24tgZZbBTe+CxP7NhAVXOQ64ocFHZqttVgAPRG8\nbUdEh0VdPyVA0hWMTjUjEzwu3Dbt1L24CBVAPk+Lp79eRK/ZiLSBm6FmqWGBLmBT\nghzJYXHifDf2m5pqRAt2hILbmiNKSA03fKC+cA6I/rjHYMCRiwym7EZxAoGBAJjP\nc2WYeiTgFVNHAbO5FGvfrBZ+tbkSKc7y19oJEWJuXoSKMPNED6VLLSNazk7fIlj7\nDYl0IHdQFFFbK7D0K80f8cU3kDoFM9cf7VPWHQ89CPzzI0xv+UxYWXgHJLiVLb0T\nlLwh2SPc57ajSBiv6vjTLu+nlxuyqE9kCoW2RIy9AoGBANMVDToLzSGrr7wMDZLB\nxEp13Qsqrf+aMhIOIcYpHf0pbbhC8xZPTJOsLcNYPT7HrIWHJQIlWHJiRwlw2xpy\nHwqJchz79M4hHUk3gX6MH7TLkLSl7nAUeld7sqW0yIhfAe2pE6N0CZYzhl73V+VG\nthFVSRxVFYNrWBNyFinEbSE5\n-----END PRIVATE KEY-----\n",
+  "client_email": "parakeet-onboarding@onboarding-parakeet.iam.gserviceaccount.com",
+  "client_id": "108638441600269211452",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/parakeet-onboarding%40onboarding-parakeet.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

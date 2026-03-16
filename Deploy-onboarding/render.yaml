@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: parakeet-onboarding
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: BACKOFFICE_EMAIL
+        value: "mrigal@parakeetfondos.com"
+      - key: MAIL_FROM
+        value: "onboarding@parakeetfondos.com"
+      - key: RESEND_API_KEY
+        sync: false

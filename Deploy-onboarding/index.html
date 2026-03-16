@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }} — Apertura de cuenta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <img src="https://i.ibb.co/vCP9JrTW/PARAKEET-FONDOS-LOGO-alta-fondo-transp.png" alt="Parakeet Fondos" class="header-logo" />
+        <div class="header-badge"><span class="badge-dot"></span>Proceso 100% digital y seguro</div>
+    </div>
+</header>
+
+<div class="page-shell">
+
+    <section class="hero-block">
+        <div class="hero-left">
+            <p class="hero-eyebrow">Onboarding KYC</p>
+            <h1 class="hero-title">Apertura de cuenta</h1>
+            <p class="hero-sub">Completá tu solicitud en minutos. Una vez enviada, nuestro equipo comercial se comunicará con vos.</p>
+        </div>
+        <div class="hero-steps">
+            <div class="step-chip active" data-step-chip="1"><span class="chip-num">1</span><span class="chip-label">Tipo</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="2"><span class="chip-num">2</span><span class="chip-label">Datos</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="3"><span class="chip-num">3</span><span class="chip-label">Laboral</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="4"><span class="chip-num">4</span><span class="chip-label">Domicilio</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="5"><span class="chip-num">5</span><span class="chip-label">Financiero</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="6"><span class="chip-num">6</span><span class="chip-label">Perfil</span></div>
+            <span class="chip-sep">›</span>
+            <div class="step-chip" data-step-chip="7"><span class="chip-num">7</span><span class="chip-label">Firma</span></div>
+        </div>
+    </section>
+
+    <main class="form-card">
+        <div class="progress-rail"><div class="progress-fill" id="progressFill" style="width:14.28%"></div></div>
+
+        <form id="onboardingForm" novalidate enctype="multipart/form-data">
+            <input type="hidden" name="tipo_cliente" id="tipo_cliente" value="persona_fisica" />
+            <input type="hidden" name="firma" id="firma" />
+            <input type="hidden" name="perfil_inversor" id="perfil_inversor" value="" />
+            <input type="hidden" name="puntaje_perfil" id="puntaje_perfil" value="" />
+
+            <!-- PASO 1: Tipo de cliente -->
+            <div class="step" id="step1">
+                <div class="step-header">
+                    <span class="step-badge">Paso 1 de 7</span>
+                    <h2 class="step-title">¿Quién abre la cuenta?</h2>
+                    <p class="step-desc">Seleccioná el tipo de titular para adaptar el formulario.</p>
+                </div>
+                <div class="type-cards">
+                    <button type="button" class="type-card active" data-type="persona_fisica">
+                        <div class="type-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+                        <div class="type-card-body"><strong>Persona física</strong><span>Individuo o titular personal</span></div>
+                        <div class="type-card-check"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M3 8l4 4 6-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    </button>
+                    <button type="button" class="type-card" data-type="persona_juridica">
+                        <div class="type-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><rect x="3" y="9" width="18" height="13" rx="2"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><line x1="12" y1="13" x2="12" y2="17"/></svg></div>
+                        <div class="type-card-body"><strong>Persona jurídica</strong><span>Empresa, sociedad o entidad</span></div>
+                        <div class="type-card-check"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M3 8l4 4 6-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PASO 2: Datos principales -->
+            <div class="step hidden" id="step2">
+                <div class="step-header">
+                    <span class="step-badge">Paso 2 de 7</span>
+                    <h2 class="step-title">Datos principales</h2>
+                    <p class="step-desc">Información de identificación del titular.</p>
+                </div>
+
+                <!-- PF -->
+                <div class="pf-block">
+                    <div class="section-divider">Primer titular</div>
+                    <div class="field-row cols-2">
+                        <div class="field"><label for="nombre_o_razon_pf">Nombre <span class="req">*</span></label><input id="nombre_o_razon_pf" name="nombre_o_razon" type="text" placeholder="Nombre" autocomplete="given-name" /></div>
+                        <div class="field"><label for="apellido">Apellido <span class="req">*</span></label><input id="apellido" name="apellido" type="text" placeholder="Apellido" autocomplete="family-name" /></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="fecha_nacimiento">Fecha de nacimiento</label><input id="fecha_nacimiento" name="fecha_nacimiento" type="date" /></div>
+                        <div class="field"><label for="nacionalidad">Nacionalidad</label><input id="nacionalidad" name="nacionalidad" type="text" placeholder="Argentina" /></div>
+                        <div class="field"><label for="sexo">Sexo</label><select id="sexo" name="sexo"><option value="">Seleccionar</option><option>Masculino</option><option>Femenino</option><option>No Binario</option></select></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="estado_civil">Estado civil</label><select id="estado_civil" name="estado_civil"><option value="">Seleccionar</option><option>Soltero/a</option><option>Casado/a</option><option>Divorciado/a</option><option>Viudo/a</option><option>Unión convivencial</option></select></div>
+                        <div class="field"><label for="lugar_nacimiento">Lugar de nacimiento</label><input id="lugar_nacimiento" name="lugar_nacimiento" type="text" placeholder="Ciudad, País" /></div>
+                        <div class="field"><label for="otras_nacionalidades">Otras nacionalidades</label><input id="otras_nacionalidades" name="otras_nacionalidades" type="text" placeholder="Si aplica" /></div>
+                    </div>
+
+                    <div class="section-divider">Segundo titular (opcional)</div>
+                    <div class="field-row cols-2">
+                        <div class="field"><label for="nombre_2">Nombre</label><input id="nombre_2" name="nombre_2" type="text" placeholder="Nombre del segundo titular" /></div>
+                        <div class="field"><label for="apellido_2">Apellido</label><input id="apellido_2" name="apellido_2" type="text" placeholder="Apellido" /></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="tipo_doc_2">Tipo doc.</label><select id="tipo_doc_2" name="tipo_doc_2"><option value="">-</option><option>DNI</option><option>LE</option><option>LC</option><option>Pasaporte</option></select></div>
+                        <div class="field"><label for="numero_doc_2">Número de documento</label><input id="numero_doc_2" name="numero_doc_2" type="text" placeholder="Número" /></div>
+                        <div class="field"><label for="cuit_2">CUIT / CUIL</label><input id="cuit_2" name="cuit_2" type="text" placeholder="XX-XXXXXXXX-X" /></div>
+                    </div>
+                </div>
+
+                <!-- PJ -->
+                <div class="pj-block hidden">
+                    <div class="section-divider">Entidad</div>
+                    <div class="field-row cols-2">
+                        <div class="field"><label for="razon_social">Razón social <span class="req">*</span></label><input id="razon_social" name="razon_social" type="text" placeholder="Nombre legal" /></div>
+                        <div class="field"><label for="tipo_societario">Tipo societario</label><input id="tipo_societario" name="tipo_societario" type="text" placeholder="S.A. / S.R.L. / SAS" /></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="fecha_constitucion">Fecha de constitución</label><input id="fecha_constitucion" name="fecha_constitucion" type="date" /></div>
+                        <div class="field"><label for="fecha_cierre_ejercicio">Cierre de ejercicio</label><input id="fecha_cierre_ejercicio" name="fecha_cierre_ejercicio" type="text" placeholder="DD/MM" /></div>
+                        <div class="field"><label for="actividad_principal_pj">Actividad principal</label><input id="actividad_principal_pj" name="actividad_principal_pj" type="text" placeholder="Actividad económica" /></div>
+                    </div>
+
+                    <div class="section-divider">Apoderado / Representante legal</div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="representante_legal">Nombre y apellido</label><input id="representante_legal" name="representante_legal" type="text" placeholder="Nombre y apellido" /></div>
+                        <div class="field"><label for="cargo_representante">Cargo</label><input id="cargo_representante" name="cargo_representante" type="text" placeholder="Director / Apoderado" /></div>
+                        <div class="field"><label for="facultad_firma">Facultad de firma</label><select id="facultad_firma" name="facultad_firma"><option value="">Seleccionar</option><option>Individual</option><option>Indistinta</option><option>Conjunta</option></select></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label for="tipo_doc_rep">Tipo doc.</label><select id="tipo_doc_rep" name="tipo_doc_rep"><option value="">-</option><option>DNI</option><option>LE</option><option>LC</option><option>Pasaporte</option></select></div>
+                        <div class="field"><label for="numero_doc_rep">Número de documento</label><input id="numero_doc_rep" name="numero_doc_rep" type="text" placeholder="Número" /></div>
+                        <div class="field"><label for="cuit_rep">CUIT / CUIL</label><input id="cuit_rep" name="cuit_rep" type="text" placeholder="XX-XXXXXXXX-X" /></div>
+                    </div>
+
+                    <div class="section-divider">Composición accionaria (accionistas con ≥10%)</div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label>Accionista 1 — Nombre/Denominación</label><input name="accionista_1_nombre" type="text" placeholder="Nombre o razón social" /></div>
+                        <div class="field"><label>CUIT/CUIL o Tax ID</label><input name="accionista_1_cuit" type="text" placeholder="CUIT" /></div>
+                        <div class="field"><label>% participación</label><input name="accionista_1_pct" type="text" placeholder="%" /></div>
+                    </div>
+                    <div class="field-row cols-3">
+                        <div class="field"><label>Accionista 2 — Nombre/Denominación</label><input name="accionista_2_nombre" type="text" placeholder="Nombre o razón social" /></div>
+                        <div class="field"><label>CUIT/CUIL o Tax ID</label><input name="accionista_2_cuit" type="text" placeholder="CUIT" /></div>
+                        <div class="field"><label>% participación</label><input name="accionista_2_pct" type="text" placeholder="%" /></div>
+                    </div>
+
+                    <div class="section-divider">Beneficiarios finales (titulares ≥20%)</div>
+                    <div class="field-row cols-4">
+                        <div class="field"><label>Nombre</label><input name="bf_1_nombre" type="text" placeholder="Nombre" /></div>
+                        <div class="field"><label>CUIT/CUIL</label><input name="bf_1_cuit" type="text" placeholder="CUIT" /></div>
+                        <div class="field"><label>Nacionalidad</label><input name="bf_1_nac" type="text" placeholder="Nacionalidad" /></div>
+                        <div class="field"><label>% participación</label><input name="bf_1_pct" type="text" placeholder="%" /></div>
+                    </div>
+                    <div class="field-row cols-4">
+                        <div class="field"><label>Nombre</label><input name="bf_2_nombre" type="text" placeholder="Nombre" /></div>
+                        <div class="field"><label>CUIT/CUIL</label><input name="bf_2_cuit" type="text" placeholder="CUIT" /></div>
+                        <div class="field"><label>Nacionalidad</label><input name="bf_2_nac" type="text" placeholder="Nacionalidad" /></div>
+                        <div class="field"><label>% participación</label><input name="bf_2_pct" type="text" placeholder="%" /></div>
+                    </div>
+                </div>
+
+                <!-- Documentación (ambos) -->
+                <div class="section-divider">Documentación</div>
+                <div class="field-row cols-3">
+                    <div class="field"><label for="tipo_documento">Tipo de documento</label><select id="tipo_documento" name="tipo_documento"><option value="DNI">DNI</option><option value="LE">LE</option><option value="LC">LC</option><option value="Pasaporte">Pasaporte</option></select></div>
+                    <div class="field"><label for="numero_documento">Número de documento</label><input id="numero_documento" name="numero_documento" type="text" placeholder="Ej: 30.111.222" /></div>
+                    <div class="field"><label for="cuit">CUIT / CUIL</label><input id="cuit" name="cuit" type="text" placeholder="Ej: 20-30111222-3" /></div>
+                </div>
+                <div class="field-row cols-3">
+                    <div class="field"><label for="residente_eeuu">¿Residente de EEUU?</label><select id="residente_eeuu" name="residente_eeuu"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+                    <div class="field"><label for="green_card">¿Posee Green Card?</label><select id="green_card" name="green_card"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+                    <div class="field"><label for="inversor_calificado">¿Es inversor calificado?</label><select id="inversor_calificado" name="inversor_calificado"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+                </div>
+            </div>
+
+            <!-- PASO 3: Datos laborales -->
+            <div class="step hidden" id="step3">
+                <div class="step-header">
+                    <span class="step-badge">Paso 3 de 7</span>
+                    <h2 class="step-title">Datos laborales</h2>
+                    <p class="step-desc">Información sobre su actividad profesional o empresarial.</p>
+                </div>
+                <div class="section-divider">Actividad</div>
+                <div class="field-row cols-3">
+                    <div class="field"><label for="profesion">Profesión</label><input id="profesion" name="profesion" type="text" placeholder="Profesión u ocupación" /></div>
+                    <div class="field"><label for="actividad_principal">Actividad principal</label><input id="actividad_principal" name="actividad_principal" type="text" placeholder="Actividad económica" /></div>
+                    <div class="field"><label for="cargo_laboral">Cargo</label><input id="cargo_laboral" name="cargo_laboral" type="text" placeholder="Cargo o función" /></div>
+                </div>
+                <div class="field-row cols-3">
+                    <div class="field"><label for="empresa">Empresa / empleador</label><input id="empresa" name="empresa" type="text" placeholder="Nombre de la empresa" /></div>
+                    <div class="field"><label for="rubro">Rubro</label><input id="rubro" name="rubro" type="text" placeholder="Rubro o sector" /></div>
+                    <div class="field"><label for="antiguedad">Antigüedad</label><input id="antiguedad" name="antiguedad" type="text" placeholder="Ej: 5 años" /></div>
+                </div>
+                <div class="section-divider">Domicilio laboral</div>
+                <div class="field-row cols-1"><div class="field"><label for="direccion_laboral">Dirección laboral</label><input id="direccion_laboral" name="direccion_laboral" type="text" placeholder="Calle, número, piso, depto." /></div></div>
+                <div class="field-row cols-4">
+                    <div class="field"><label for="ciudad_laboral">Ciudad</label><input id="ciudad_laboral" name="ciudad_laboral" type="text" placeholder="Ciudad" /></div>
+                    <div class="field"><label for="provincia_laboral">Provincia</label><input id="provincia_laboral" name="provincia_laboral" type="text" placeholder="Provincia" /></div>
+                    <div class="field"><label for="cp_laboral">Código postal</label><input id="cp_laboral" name="cp_laboral" type="text" placeholder="CP" /></div>
+                    <div class="field"><label for="tel_laboral">Teléfono laboral</label><input id="tel_laboral" name="tel_laboral" type="tel" placeholder="+54 11 ..." /></div>
+                </div>
+            </div>
+
+            <!-- PASO 4: Domicilio y contacto -->
+            <div class="step hidden" id="step4">
+                <div class="step-header">
+                    <span class="step-badge">Paso 4 de 7</span>
+                    <h2 class="step-title">Domicilio y contacto</h2>
+                    <p class="step-desc">Domicilio particular y medios de contacto.</p>
+                </div>
+                <div class="section-divider">Domicilio particular</div>
+                <div class="field-row cols-1"><div class="field"><label for="direccion">Dirección <span class="req">*</span></label><input id="direccion" name="direccion" type="text" placeholder="Calle, número, piso, depto." autocomplete="street-address" /></div></div>
+                <div class="field-row cols-4">
+                    <div class="field"><label for="ciudad">Ciudad</label><input id="ciudad" name="ciudad" type="text" placeholder="Ciudad" /></div>
+                    <div class="field"><label for="provincia">Provincia</label><input id="provincia" name="provincia" type="text" placeholder="Provincia" /></div>
+                    <div class="field"><label for="codigo_postal">Código postal</label><input id="codigo_postal" name="codigo_postal" type="text" placeholder="CP" /></div>
+                    <div class="field"><label for="pais_residencia">País</label><input id="pais_residencia" name="pais_residencia" type="text" placeholder="Argentina" /></div>
+                </div>
+                <div class="section-divider">Contacto</div>
+                <div class="field-row cols-2">
+                    <div class="field"><label for="telefono">Teléfono móvil <span class="req">*</span></label><input id="telefono" name="telefono" type="tel" placeholder="+54 9 11 ..." autocomplete="tel" /></div>
+                    <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" placeholder="nombre@dominio.com" autocomplete="email" /></div>
+                </div>
+            </div>
+
+            <!-- PASO 5: Perfil financiero y documentos -->
+            <div class="step hidden" id="step5">
+                <div class="step-header">
+                    <span class="step-badge">Paso 5 de 7</span>
+                    <h2 class="step-title">Perfil financiero</h2>
+                    <p class="step-desc">Información requerida por normativa UIF de Prevención de Lavado de Dinero.</p>
+                </div>
+                <div class="section-divider">Perfil económico</div>
+                <div class="field-row cols-3">
+                    <div class="field"><label for="condicion_iva">Condición impositiva</label><select id="condicion_iva" name="condicion_iva"><option value="">Seleccionar</option><option>Responsable inscripto</option><option>Monotributista</option><option>Exento</option><option>Consumidor final</option><option>No aplica</option></select></div>
+                    <div class="field"><label for="ingresos_aprox">Ingresos aproximados</label><select id="ingresos_aprox" name="ingresos_aprox"><option value="">Seleccionar</option><option value="Hasta 1 millón mensual">Hasta $1 M/mes</option><option value="1 a 5 millones mensuales">$1 M – $5 M/mes</option><option value="5 a 20 millones mensuales">$5 M – $20 M/mes</option><option value="Más de 20 millones mensuales">Más de $20 M/mes</option></select></div>
+                    <div class="field"><label for="origen_fondos">Origen de fondos</label><input id="origen_fondos" name="origen_fondos" type="text" placeholder="Ej: actividad laboral, rentas…" /></div>
+                </div>
+                <div class="section-divider">Declaraciones UIF</div>
+                <div class="field-row cols-2">
+                    <div class="field"><label for="pep">¿Es Persona Expuesta Políticamente (PEP)?</label><select id="pep" name="pep"><option value="">Seleccionar</option><option>No</option><option>Sí</option></select></div>
+                    <div class="field"><label for="sujeto_obligado">¿Es sujeto obligado ante la UIF?</label><select id="sujeto_obligado" name="sujeto_obligado"><option value="">Seleccionar</option><option>No</option><option>Sí</option></select></div>
+                </div>
+                <div class="field-row cols-1 pj-block hidden"><div class="field"><label for="beneficiario_final">Beneficiario final (titular &gt;20% del capital)</label><input id="beneficiario_final" name="beneficiario_final" type="text" placeholder="Nombre del beneficiario final" /></div></div>
+
+                <!-- Upload documentos -->
+                <div class="pf-block"><div class="section-divider">Documentación — DNI (frente y dorso)</div></div>
+                <div class="pj-block hidden"><div class="section-divider">Documentación — Balance / estados contables</div></div>
+                <div class="upload-grid pf-block">
+                    <div class="upload-zone">
+                        <input type="file" name="documento_frente" id="docFrente" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="upload-input" />
+                        <div class="upload-zone-inner" id="uzInner1">
+                            <svg viewBox="0 0 40 40" fill="none" width="32" height="32"><rect x="4" y="6" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 26l5-7 4 5 3-4 5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="16" r="2" fill="currentColor" opacity=".4"/></svg>
+                            <span class="uz-title">DNI frente</span><span class="uz-sub">JPG, PNG o PDF · máx 10 MB</span>
+                            <button type="button" class="btn-pick">Elegir archivo</button>
+                        </div>
+                        <div class="upload-done hidden" id="uzDone1"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 4h8l4 4v8H4V4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 4v4h4" stroke="currentColor" stroke-width="1.4"/></svg><span id="uzName1" class="uz-filename"></span><button type="button" class="uz-remove" data-inp="docFrente" data-done="uzDone1" data-inner="uzInner1">✕</button></div>
+                    </div>
+                    <div class="upload-zone">
+                        <input type="file" name="documento_dorso" id="docDorso" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="upload-input" />
+                        <div class="upload-zone-inner" id="uzInner2">
+                            <svg viewBox="0 0 40 40" fill="none" width="32" height="32"><rect x="4" y="6" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 26l5-7 4 5 3-4 5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="16" r="2" fill="currentColor" opacity=".4"/></svg>
+                            <span class="uz-title">DNI dorso</span><span class="uz-sub">JPG, PNG o PDF · máx 10 MB</span>
+                            <button type="button" class="btn-pick">Elegir archivo</button>
+                        </div>
+                        <div class="upload-done hidden" id="uzDone2"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 4h8l4 4v8H4V4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 4v4h4" stroke="currentColor" stroke-width="1.4"/></svg><span id="uzName2" class="uz-filename"></span><button type="button" class="uz-remove" data-inp="docDorso" data-done="uzDone2" data-inner="uzInner2">✕</button></div>
+                    </div>
+                </div>
+                <div class="upload-grid upload-single pj-block hidden">
+                    <div class="upload-zone upload-zone-wide">
+                        <input type="file" name="documento_frente" id="docBalance" accept=".pdf,.jpg,.jpeg,.png" class="upload-input" />
+                        <div class="upload-zone-inner" id="uzInner3"><svg viewBox="0 0 40 40" fill="none" width="32" height="32"><rect x="4" y="6" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 14h20M10 20h14M10 26h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="uz-title">Balance / estados contables</span><span class="uz-sub">PDF · máx 10 MB</span><button type="button" class="btn-pick">Elegir archivo</button></div>
+                        <div class="upload-done hidden" id="uzDone3"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 4h8l4 4v8H4V4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 4v4h4" stroke="currentColor" stroke-width="1.4"/></svg><span id="uzName3" class="uz-filename"></span><button type="button" class="uz-remove" data-inp="docBalance" data-done="uzDone3" data-inner="uzInner3">✕</button></div>
+                    </div>
+                </div>
+
+                <div class="section-divider">Observaciones</div>
+                <div class="field-row cols-1"><div class="field"><textarea id="observaciones" name="observaciones" rows="3" placeholder="Comentarios adicionales…"></textarea></div></div>
+            </div>
+
+            <!-- PASO 6: Test de perfil inversor -->
+            <div class="step hidden" id="step6">
+                <div class="step-header">
+                    <span class="step-badge">Paso 6 de 7</span>
+                    <h2 class="step-title">Test de perfil de inversor</h2>
+                    <p class="step-desc">Respondé las 10 preguntas para determinar tu perfil. Al terminar, el resultado se calculará automáticamente.</p>
+                </div>
+
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Las preguntas se generan por JS -->
+                </div>
+
+                <div class="perfil-result hidden" id="perfilResult">
+                    <div class="perfil-badge" id="perfilBadge"></div>
+                    <p class="perfil-desc" id="perfilDesc"></p>
+                </div>
+            </div>
+
+            <!-- PASO 7: Firma y envío -->
+            <div class="step hidden" id="step7">
+                <div class="step-header">
+                    <span class="step-badge">Paso 7 de 7</span>
+                    <h2 class="step-title">Firma y envío</h2>
+                    <p class="step-desc">Firmá digitalmente para confirmar que los datos informados son correctos y verídicos.</p>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-top"><span class="sig-label">Firma digital</span><button type="button" class="btn-link" id="clearSignature">Limpiar</button></div>
+                    <div class="sig-wrap" id="sigWrap">
+                        <canvas id="signaturePad"></canvas>
+                        <div class="sig-hint" id="signatureHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>Dibujá tu firma aquí con el mouse o el dedo</div>
+                    </div>
+                </div>
+                <div class="declarations">
+                    <label class="decl-row"><input type="checkbox" id="acceptData" class="decl-check" /><span>Declaro bajo juramento que los datos informados son correctos, completos y verídicos, conforme a la normativa de Prevención de Lavado de Activos (Ley 25.246).</span></label>
+                    <label class="decl-row"><input type="checkbox" id="acceptPrivacy" class="decl-check" /><span>Acepto el tratamiento de mis datos personales conforme a la política de privacidad de Parakeet Fondos y la Ley 25.326, y autorizo a Parakeet a compartir información con organismos reguladores (UIF, CNV, AFIP, IRS según FATCA).</span></label>
+                    <label class="decl-row"><input type="checkbox" id="acceptCondiciones" class="decl-check" /><span>He leído, analizado y acepto las Condiciones Generales del servicio de Parakeet Fondos como Agente de Administración de Productos de Inversión Colectiva.</span></label>
+                </div>
+                <div id="resultBox" class="result-msg hidden"></div>
+            </div>
+
+            <!-- NAV -->
+            <div class="form-nav">
+                <button type="button" class="btn btn-outline hidden" id="btnBack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M10 12L6 8l4-4"/></svg>Volver</button>
+                <div class="nav-spacer"></div>
+                <button type="button" class="btn btn-teal" id="btnNext">Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M6 12l4-4-4-4"/></svg></button>
+                <button type="submit" class="btn btn-teal hidden" id="submitBtn">Enviar solicitud <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M2 8h12M8 3l6 5-6 5" stroke-linecap="round"/></svg></button>
+            </div>
+        </form>
+    </main>
+
+    <div class="success-screen hidden" id="successOverlay">
+        <div class="success-inner">
+            <div class="success-check"><svg viewBox="0 0 52 52" fill="none" width="52" height="52"><circle cx="26" cy="26" r="24" stroke="currentColor" stroke-width="2"/><path d="M15 26l8 8 14-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2>¡Solicitud enviada!</h2>
+            <p>Recibimos tu solicitud de apertura de cuenta. En breve, nuestro equipo comercial se comunicará con vos para los próximos pasos.</p>
+            <button type="button" class="btn btn-teal" onclick="resetForm()">Nueva solicitud</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">© 2025 Parakeet Fondos · Todos los derechos reservados</footer>
+</div>
+
+<script>
+const TOTAL_STEPS = 7;
+let currentStep = 1, clientType = 'persona_fisica', hasSignature = false;
+const form = document.getElementById('onboardingForm');
+const btnNext = document.getElementById('btnNext');
+const btnBack = document.getElementById('btnBack');
+const submitBtn = document.getElementById('submitBtn');
+const resultBox = document.getElementById('resultBox');
+const progressFill = document.getElementById('progressFill');
+const successOverlay = document.getElementById('successOverlay');
+
+// ── TYPE ───────────────────────────────────────────────────────
+document.querySelectorAll('.type-card').forEach(card => {
+    card.addEventListener('click', () => {
+        document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        clientType = card.dataset.type;
+        document.getElementById('tipo_cliente').value = clientType;
+        applyClientType();
+    });
+});
+function applyClientType() {
+    const isPF = clientType === 'persona_fisica';
+    document.querySelectorAll('.pf-block').forEach(el => el.classList.toggle('hidden', !isPF));
+    document.querySelectorAll('.pj-block').forEach(el => el.classList.toggle('hidden', isPF));
+    document.getElementById('nombre_o_razon_pf').required = isPF;
+    document.getElementById('apellido').required = isPF;
+    const rf = document.getElementById('razon_social');
+    if (rf) rf.required = !isPF;
+}
+
+// ── STEPS ──────────────────────────────────────────────────────
+function goToStep(n) {
+    document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('hidden', i + 1 !== n));
+    progressFill.style.width = (n / TOTAL_STEPS * 100) + '%';
+    document.querySelectorAll('[data-step-chip]').forEach(chip => {
+        const cn = parseInt(chip.dataset.stepChip);
+        chip.classList.remove('active', 'done');
+        if (cn === n) chip.classList.add('active');
+        if (cn < n)  chip.classList.add('done');
+    });
+    btnBack.classList.toggle('hidden', n === 1);
+    btnNext.classList.toggle('hidden', n === TOTAL_STEPS);
+    submitBtn.classList.toggle('hidden', n !== TOTAL_STEPS);
+    currentStep = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === TOTAL_STEPS) setTimeout(initCanvas, 80);
+}
+
+function validateStep(n) {
+    if (n === 2) {
+        if (clientType === 'persona_fisica') {
+            if (!document.getElementById('nombre_o_razon_pf').value.trim() || !document.getElementById('apellido').value.trim()) { showError('Completá nombre y apellido.'); return false; }
+        } else {
+            if (!document.getElementById('razon_social').value.trim()) { showError('Completá la razón social.'); return false; }
+        }
+    }
+    if (n === 4) {
+        if (!document.getElementById('direccion').value.trim()) { showError('Completá la dirección.'); return false; }
+        if (!document.getElementById('telefono').value.trim())  { showError('Completá el teléfono.'); return false; }
+        const em = document.getElementById('email').value.trim();
+        if (!em || !em.includes('@')) { showError('Ingresá un email válido.'); return false; }
+    }
+    if (n === 6) {
+        const score = calcQuizScore();
+        if (score < 0) { showError('Respondé todas las preguntas del test de perfil.'); return false; }
+        const perfil = score <= 20 ? 'Conservador' : score <= 40 ? 'Moderado' : 'Agresivo';
+        document.getElementById('perfil_inversor').value = perfil;
+        document.getElementById('puntaje_perfil').value = score;
+        showPerfilResult(perfil, score);
+    }
+    return true;
+}
+
+function showError(msg) {
+    resultBox.textContent = msg;
+    resultBox.className = 'result-msg error';
+    resultBox.classList.remove('hidden');
+    setTimeout(() => resultBox.classList.add('hidden'), 4000);
+}
+
+btnNext.addEventListener('click', () => { if (validateStep(currentStep)) goToStep(currentStep + 1); });
+btnBack.addEventListener('click', () => { if (currentStep > 1) goToStep(currentStep - 1); });
+
+// ── QUIZ ────────────────────────────────────────────────────────
+const PREGUNTAS = [
+    { q: "1. Su edad (o antigüedad si es persona jurídica):", opts: [["Más de 55 años",0],["De 36 a 55 años",1],["De 25 a 35 años",2],["Menor de 25 años",3]] },
+    { q: "2. ¿Cuánto conoce del Mercado de Capitales?", opts: [["Nada",0],["Un poco",2],["Bastante",4],["Mucho",6]] },
+    { q: "3. ¿Ha realizado alguna inversión en el Mercado de Capitales?", opts: [["No",0],["Sí",5]] },
+    { q: "4. ¿Cuenta con reservas para cubrir un imprevisto además del capital a invertir?", opts: [["No, o es muy pequeña",0],["Sí, representa ~5 meses de ingresos",3],["Sí, es una cantidad significativa",6]] },
+    { q: "5. ¿Cuál canasta de inversiones lo identifica más?", opts: [["100% activos líquidos y/o Renta fija corto plazo",0],["60% Renta fija + 40% Renta variable mediano plazo",2],["40% Renta fija + 60% Renta variable largo plazo y Derivados",4]] },
+    { q: "6. ¿Cuál es el plazo máximo que mantendría sus inversiones?", opts: [["Menos de 1 año",0],["Entre 1 y 3 años",2],["Más de 3 años",3]] },
+    { q: "7. ¿Cuál describe mejor su actitud hacia las inversiones?", opts: [["No arriesgaría mi capital",0],["Acepto mínimo riesgo por mayor rentabilidad",2],["Acepto pérdida del 10% por mayor rentabilidad a mediano plazo",4],["Acepto alto riesgo por importante rentabilidad",8]] },
+    { q: "8. Ante una baja importante en su portafolio, usted:", opts: [["Rescataría el total de activos",0],["Rescataría una parte",2],["Mantendría todo esperando recuperación",5],["Agregaría más capital para comprar barato",8]] },
+    { q: "9. Al invertir, ¿qué prefiere?", opts: [["Preservar el capital con rentabilidad mínima",0],["Ganancia levemente superior a plazo fijo",3],["Ganancia significativa asumiendo riesgo de pérdida",8]] },
+    { q: "10. ¿Qué caída en el valor de sus activos aceptaría?", opts: [["Hasta 15%",2],["Entre 15% y 30%",4],["Más de 30%",8]] },
+];
+
+function buildQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    PREGUNTAS.forEach((p, i) => {
+        const block = document.createElement('div');
+        block.className = 'quiz-block';
+        block.innerHTML = `<p class="quiz-q">${p.q}</p><div class="quiz-opts" data-q="${i}">` +
+            p.opts.map((o, j) => `<label class="quiz-opt"><input type="radio" name="quiz_${i}" value="${o[1]}" /><span>${o[0]}</span></label>`).join('') +
+            `</div>`;
+        container.appendChild(block);
+    });
+    // Show result on change
+    container.addEventListener('change', () => {
+        const score = calcQuizScore();
+        if (score >= 0) {
+            const perfil = score <= 20 ? 'Conservador' : score <= 40 ? 'Moderado' : 'Agresivo';
+            showPerfilResult(perfil, score);
+        }
+    });
+}
+
+function calcQuizScore() {
+    let total = 0;
+    for (let i = 0; i < PREGUNTAS.length; i++) {
+        const sel = document.querySelector(`input[name="quiz_${i}"]:checked`);
+        if (!sel) return -1;
+        total += parseInt(sel.value);
+    }
+    return total;
+}
+
+function showPerfilResult(perfil, score) {
+    const el = document.getElementById('perfilResult');
+    const badge = document.getElementById('perfilBadge');
+    const desc = document.getElementById('perfilDesc');
+    const descs = {
+        'Conservador': 'Priorizás la preservación del capital. Recomendamos portafolio con Renta Fija de Corto y Largo Plazo y FCI de Letras.',
+        'Moderado': 'Buscás equilibrio entre seguridad y crecimiento. Recomendamos combinar Renta Fija con algo de Renta Variable y FCI.',
+        'Agresivo': 'Aceptás mayor riesgo por mayor rentabilidad potencial. Tu portafolio puede incluir Renta Variable, Derivados y operaciones en el exterior.'
+    };
+    badge.textContent = `Perfil: ${perfil} (${score} puntos)`;
+    badge.className = `perfil-badge perfil-${perfil.toLowerCase()}`;
+    desc.textContent = descs[perfil];
+    el.classList.remove('hidden');
+}
+
+buildQuiz();
+
+// ── CANVAS ──────────────────────────────────────────────────────
+const canvas = document.getElementById('signaturePad');
+const ctx = canvas.getContext('2d');
+const hint = document.getElementById('signatureHint');
+let drawing = false, lastX = 0, lastY = 0, canvasReady = false;
+
+function initCanvas() {
+    const wrap = document.getElementById('sigWrap');
+    const ratio = window.devicePixelRatio || 1;
+    const w = wrap.clientWidth, h = 220;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#111111'; ctx.lineWidth = 2;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    canvasReady = true;
+}
+function getXY(e) {
+    const r = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    const ratio = window.devicePixelRatio || 1;
+    return { x: (src.clientX - r.left) * (canvas.width / r.width) / ratio, y: (src.clientY - r.top) * (canvas.height / r.height) / ratio };
+}
+canvas.addEventListener('mousedown', e => { if (!canvasReady) initCanvas(); drawing = true; hasSignature = true; hint.style.opacity = '0'; const p = getXY(e); lastX = p.x; lastY = p.y; ctx.beginPath(); ctx.arc(p.x, p.y, 0.5, 0, Math.PI*2); ctx.fillStyle='#111'; ctx.fill(); e.preventDefault(); });
+canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getXY(e); ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y; e.preventDefault(); });
+canvas.addEventListener('mouseup', () => { drawing = false; });
+canvas.addEventListener('mouseleave', () => { drawing = false; });
+canvas.addEventListener('touchstart', e => { if (!canvasReady) initCanvas(); drawing = true; hasSignature = true; hint.style.opacity = '0'; const p = getXY(e); lastX = p.x; lastY = p.y; ctx.beginPath(); ctx.arc(p.x, p.y, 0.5, 0, Math.PI*2); ctx.fillStyle='#111'; ctx.fill(); e.preventDefault(); }, {passive:false});
+canvas.addEventListener('touchmove', e => { if (!drawing) return; const p = getXY(e); ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y; e.preventDefault(); }, {passive:false});
+canvas.addEventListener('touchend', e => { drawing = false; e.preventDefault(); }, {passive:false});
+window.addEventListener('resize', () => { if (canvasReady) initCanvas(); });
+document.getElementById('clearSignature').addEventListener('click', () => { hasSignature = false; hint.style.opacity = '1'; initCanvas(); });
+
+// ── UPLOADS ─────────────────────────────────────────────────────
+function setupUpload(inpId, innerId, doneId, nameId) {
+    const inp = document.getElementById(inpId);
+    const inner = document.getElementById(innerId);
+    const done = document.getElementById(doneId);
+    const nameEl = document.getElementById(nameId);
+    if (!inp) return;
+    inner.querySelector('.btn-pick').addEventListener('click', e => { e.stopPropagation(); inp.click(); });
+    inp.addEventListener('change', () => {
+        const f = inp.files[0];
+        if (!f) return;
+        if (f.size > 10 * 1024 * 1024) { showError('El archivo supera los 10 MB.'); inp.value = ''; return; }
+        nameEl.textContent = f.name;
+        inner.classList.add('hidden');
+        done.classList.remove('hidden');
+    });
+}
+setupUpload('docFrente', 'uzInner1', 'uzDone1', 'uzName1');
+setupUpload('docDorso',  'uzInner2', 'uzDone2', 'uzName2');
+setupUpload('docBalance','uzInner3', 'uzDone3', 'uzName3');
+document.querySelectorAll('.uz-remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const inp = document.getElementById(btn.dataset.inp);
+        const done = document.getElementById(btn.dataset.done);
+        const inner = document.getElementById(btn.dataset.inner);
+        if (inp) inp.value = '';
+        done.classList.add('hidden');
+        inner.classList.remove('hidden');
+    });
+});
+
+// ── SUBMIT ───────────────────────────────────────────────────────
+form.addEventListener('submit', async e => {
+    e.preventDefault();
+    resultBox.classList.add('hidden');
+    if (!hasSignature) { showError('Agregá tu firma antes de enviar.'); return; }
+    if (!document.getElementById('acceptData').checked)       { showError('Debés aceptar la declaración jurada.'); return; }
+    if (!document.getElementById('acceptPrivacy').checked)    { showError('Debés aceptar la política de privacidad.'); return; }
+    if (!document.getElementById('acceptCondiciones').checked){ showError('Debés aceptar las Condiciones Generales.'); return; }
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner"></span> Enviando…';
+    try {
+        document.getElementById('firma').value = canvas.toDataURL('image/png');
+        // Guardar respuestas del quiz como campos hidden
+        for (let i = 0; i < 10; i++) {
+            const sel = document.querySelector(`input[name="quiz_${i}"]:checked`);
+            let inp = document.getElementById(`quiz_hidden_${i}`);
+            if (!inp) { inp = document.createElement('input'); inp.type='hidden'; inp.id=`quiz_hidden_${i}`; inp.name=`quiz_${i}`; form.appendChild(inp); }
+            inp.value = sel ? sel.value : '';
+        }
+        const res = await fetch('/submit', { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.ok) { successOverlay.classList.remove('hidden'); successOverlay.scrollIntoView({ behavior: 'smooth' }); }
+        else showError(data.message || 'Error al procesar la solicitud.');
+    } catch { showError('Error de conexión. Intentá nuevamente.'); }
+    finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Enviar solicitud <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M2 8h12M8 3l6 5-6 5" stroke-linecap="round"/></svg>';
+    }
+});
+
+function resetForm() {
+    form.reset(); clientType = 'persona_fisica';
+    document.getElementById('tipo_cliente').value = 'persona_fisica';
+    document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-type="persona_fisica"]').classList.add('active');
+    applyClientType();
+    hasSignature = false; canvasReady = false;
+    hint.style.opacity = '1';
+    successOverlay.classList.add('hidden');
+    document.querySelectorAll('.upload-done').forEach(d => d.classList.add('hidden'));
+    document.querySelectorAll('.upload-zone-inner').forEach(i => i.classList.remove('hidden'));
+    document.getElementById('perfilResult').classList.add('hidden');
+    buildQuiz();
+    goToStep(1);
+}
+
+applyClientType();
+goToStep(1);
+</script>
+</body>
+</html>
